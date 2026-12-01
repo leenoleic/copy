@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micronics Copy</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 30px 16px;
+    color: #222;
+  }
+  .card {
+    max-width: 480px;
+    margin: 40px auto;
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.08);
+  }
+  h2 { font-size: 20px; }
+  pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: #f1f1f1;
+    padding: 16px;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+  }
+  button {
+    width: 100%;
+    border: 0;
+    padding: 15px;
+    border-radius: 10px;
+    background: #287a46;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  #status {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Micronics Clipboard</h2>
+  <pre id="content"></pre>
+  <button id="copyBtn">COPY TEXT</button>
+  <div id="status">Preparing text...</div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const text = params.get("text") || "";
+
+document.getElementById("content").textContent =
+  text || "No text received.";
+
+async function copyText() {
+  const status = document.getElementById("status");
+
+  if (!text) {
+    status.textContent = "No text to copy.";
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = "✓ Copied! You can paste now.";
+  } catch (err) {
+    status.textContent = "Tap COPY TEXT to copy.";
+  }
+}
+
+document.getElementById("copyBtn").addEventListener("click", copyText);
+
+// Attempt automatic copy when the page opens.
+copyText();
+</script>
+
+</body>
+</html>
