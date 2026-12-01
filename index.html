@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Micronics Copy</title>
+
 <style>
   body {
     font-family: Arial, sans-serif;
@@ -13,6 +14,7 @@
     padding: 30px 16px;
     color: #222;
   }
+
   .card {
     max-width: 480px;
     margin: 40px auto;
@@ -21,7 +23,9 @@
     border-radius: 16px;
     box-shadow: 0 4px 18px rgba(0,0,0,.08);
   }
+
   h2 { font-size: 20px; }
+
   pre {
     white-space: pre-wrap;
     word-break: break-word;
@@ -30,6 +34,7 @@
     border-radius: 10px;
     font-family: Arial, sans-serif;
   }
+
   button {
     width: 100%;
     border: 0;
@@ -41,6 +46,7 @@
     font-weight: bold;
     cursor: pointer;
   }
+
   #status {
     text-align: center;
     margin-top: 16px;
@@ -48,19 +54,29 @@
   }
 </style>
 </head>
+
 <body>
 
 <div class="card">
   <h2>Micronics Clipboard</h2>
+
   <pre id="content"></pre>
+
   <button id="copyBtn">COPY TEXT</button>
+
   <div id="status">Preparing text...</div>
 </div>
 
 <script>
 const params = new URLSearchParams(window.location.search);
-const text = params.get("text") || "";
 
+// Get original text from AppSheet
+const originalText = params.get("text") || "";
+
+// Convert double hyphens into line breaks
+const text = originalText.replace(/\s*--\s*/g, "\n").trim();
+
+// Display reformatted text
 document.getElementById("content").textContent =
   text || "No text received.";
 
@@ -80,9 +96,10 @@ async function copyText() {
   }
 }
 
+// Manual copy button
 document.getElementById("copyBtn").addEventListener("click", copyText);
 
-// Attempt automatic copy when the page opens.
+// Automatic copy attempt
 copyText();
 </script>
 
